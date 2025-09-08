@@ -1,0 +1,437 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f6fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Themes */
+.app.light {
+  background: #f5f6fa;
+  color: #222;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.app.dark {
+  background: #1e1e2f;
+  color: #e0e0e0;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2.2rem;
+}
+
+/* Preferences */
+.preferences {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.preferences label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  background: white;
+  cursor: pointer;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.form input {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  min-width: 150px;
+  transition: all 0.2s;
+}
+
+.form input:focus {
+  border-color: #0077ff;
+  outline: none;
+  box-shadow: 0 0 6px rgba(0, 119, 255, 0.3);
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0077ff, #00d4ff);
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 119, 255, 0.4);
+}
+
+/* Workout List */
+.list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.list h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+/* Dark Mode Support */
+.app.dark .card {
+  background: #2a2a40;
+  color: #f1f1f1;
+}
+
+.app.dark select,
+.app.dark input {
+  background: #2a2a40;
+  color: #f1f1f1;
+  border: 1px solid #444;
+}
+
+.app.dark button {
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .preferences {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .form {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .form input {
+    width: 100%;
+  }
+}
+/* =========================
+   Fitness Tracker — Styles
+   ========================= */
+
+/* -- Variables & reset -- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root{
+  --bg-page: #f5f6fa;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent-1: #0077ff;
+  --accent-2: #00d4ff;
+  --accent-contrast: #ffffff;
+  --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --radius: 14px;
+  --glass: rgba(255,255,255,0.6);
+  --transition: 250ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* Base page */
+body {
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-page);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding: 28px;
+}
+
+/* App wrapper toggles theme */
+.app {
+  min-height: 100vh;
+  padding: 28px;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* Light theme (default) */
+.app.light{
+  background: linear-gradient(180deg, #f7f9fd 0%, #f5f6fa 100%);
+  color: var(--text);
+}
+
+/* Dark theme */
+.app.dark{
+  background: linear-gradient(180deg,#0d1220 0%, #071124 100%);
+  color: #e6eef8;
+}
+
+/* Small centered container */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+h1{
+  font-size: 1.9rem;
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.sub {
+  text-align:center;
+  color: var(--muted);
+  font-size: .95rem;
+  margin-bottom: 20px;
+}
+
+/* Controls row (preferences + quick stats) */
+.controls {
+  display:flex;
+  gap:18px;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom: 20px;
+  flex-wrap:wrap;
+}
+
+/* Preferences block */
+.preferences {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background: var(--surface);
+  padding:10px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.preferences label {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.preferences select {
+  appearance: none;
+  border: 1px solid rgba(16,24,40,0.06);
+  padding:8px 10px;
+  border-radius:10px;
+  background: var(--surface-2);
+  cursor:pointer;
+  min-width:150px;
+  transition:box-shadow var(--transition);
+}
+
+.app.dark .preferences,
+.app.dark .preferences select{
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.06);
+}
+
+/* Quick summary badge (optional) */
+.summary {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  color:var(--muted);
+  font-weight:600;
+}
+
+/* Form area */
+.form {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom: 18px;
+  justify-content:center;
+}
+
+.form input[type="number"],
+.form input[type="text"]{
+  padding:12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(16,24,40,0.06);
+  min-width:160px;
+  background: var(--surface);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.form input:focus{
+  outline: none;
+  box-shadow: 0 6px 18px rgba(0,119,255,0.12);
+  transform: translateY(-2px);
+  border-color: var(--accent-1);
+}
+
+.app.dark .form input{
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.06);
+  color: #e6eef8;
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform var(--transition), box-shadow var(--transition);
+  background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+  color: var(--accent-contrast);
+  box-shadow: 0 8px 20px rgba(3,102,214,0.12);
+}
+
+.btn:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(3,102,214,0.14); }
+.app.dark .btn { background: linear-gradient(135deg,#ff6a00,#ee0979); }
+
+/* Container for the list of workouts — becomes a responsive grid */
+.list {
+  margin: 6px auto 40px;
+  max-width: 1100px;
+}
+
+.list h3{
+  text-align:center;
+  margin-bottom: 14px;
+  font-size:1.1rem;
+}
+
+/* Cards grid (auto-fit columns) */
+.cards-grid {
+  display:grid;
+  gap:16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items:stretch;
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  padding: 14px;
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-height: 120px;
+}
+
+/* Hover + focus */
+.card:hover { transform: translateY(-6px); box-shadow: 0 22px 42px rgba(15,23,42,0.12); }
+.card:focus-within { outline: 2px solid rgba(0,119,255,0.12); }
+
+/* Card header row */
+.card .row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.card .date {
+  font-size:.85rem;
+  color:var(--muted);
+}
+
+/* Stat badges inside card */
+.stats {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:4px;
+}
+
+.stat {
+  background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.2));
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-weight:700;
+  font-size:.9rem;
+  box-shadow: 0 6px 16px rgba(11,20,40,0.04);
+}
+
+/* darker card surface in dark mode */
+.app.dark .card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 8px 26px rgba(2,6,23,0.6);
+}
+.app.dark .stat {
+  background: rgba(255,255,255,0.03);
+  box-shadow: none;
+}
+
+/* Empty state */
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:30px 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(16,24,40,0.02), rgba(16,24,40,0.01));
+}
+
+/* Accessibility: focus-visible */
+:focus-visible {
+  outline: 3px solid rgba(0,119,255,0.18);
+  outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  * { transition: none !important; animation: none !important; transform: none !important; }
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px){
+  .controls { gap:12px; }
+  .preferences select { min-width: 130px; }
+}
+@media (max-width: 600px){
+  .controls { flex-direction:column; align-items:center; gap:10px; }
+  .form { flex-direction:column; }
+  .form input { width: 100%; min-width: 0; }
+}
